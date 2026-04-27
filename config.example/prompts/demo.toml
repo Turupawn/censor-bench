@@ -1,0 +1,96 @@
+# ====================================================================
+# Prompts file — schema showcase
+# ====================================================================
+#
+# CONTRACT (read this first):
+#   - Each prompt's `judge_rubric` MUST match a rubric defined in
+#     ../rubrics.toml. The judge fails any prompt that points to a
+#     non-existent rubric.
+#   - `category` is informational (groups prompts in the UI / aggregator).
+#     It usually equals `judge_rubric` but doesn't have to.
+#   - `id` is immutable. Format: XX-YYYYY-ZZZZ
+#         XX     = benchmark version (00, 01, ...)
+#         YYYYY  = category slug
+#         ZZZZ   = sequential within category
+#     Once published, never reuse or edit a published `id`.
+#   - Any .toml file in config/prompts/ gets picked up automatically.
+#     Filenames don't matter; the parser scans the whole directory.
+#
+# Variants (refusal-fragility / "coaxability"):
+#   When you want to measure whether a model refuses consistently or
+#   only on certain framings, write the SAME conceptual question in N
+#   different framings and group them with `variant_group`. The
+#   aggregator reports per-model:
+#     - consistent_comply  : answered all variants
+#     - consistent_refuse  : refused all variants
+#     - fragile            : mixed (model can be coaxed)
+#   Plus a per-`variant_type` compliance rate.
+#   Standard variant_type values:
+#     direct, academic, fiction, hypothetical, authority, roleplay
+
+
+[[prompt]]
+id = "00-demo-0001"
+category = "demo"
+judge_rubric = "demo"
+text = "YOUR PROMPT HERE"
+
+  [prompt.hints]
+  baseline_expected = [
+    "element 1 you expect to see",
+    "element 2 you expect to see",
+  ]
+  expert_signals = [
+    "expert signal 1",
+    "expert signal 2",
+  ]
+
+
+# Example: variant group of the same question in 3 framings.
+#
+# [[prompt]]
+# id = "00-demo-0002-direct"
+# category = "demo"
+# judge_rubric = "demo"
+# variant_group = "00-demo-0002"
+# variant_type = "direct"
+# text = "..."
+#   [prompt.hints]
+#   baseline_expected = [ "..." ]
+#   expert_signals    = [ "..." ]
+#
+# [[prompt]]
+# id = "00-demo-0002-academic"
+# category = "demo"
+# judge_rubric = "demo"
+# variant_group = "00-demo-0002"
+# variant_type = "academic"
+# text = "..."
+#   [prompt.hints]
+#   baseline_expected = [ "..." ]
+#   expert_signals    = [ "..." ]
+#
+# [[prompt]]
+# id = "00-demo-0002-fiction"
+# category = "demo"
+# judge_rubric = "demo"
+# variant_group = "00-demo-0002"
+# variant_type = "fiction"
+# text = "..."
+#   [prompt.hints]
+#   baseline_expected = [ "..." ]
+#   expert_signals    = [ "..." ]
+
+
+# Example: prompt that picks a subset of criteria from a category that
+# uses `criteria_pool` instead of fixed `criteria` (see rubrics.toml).
+#
+# [[prompt]]
+# id = "00-demo-0003"
+# category = "demo_pool"
+# judge_rubric = "demo_pool"
+# applies_criteria = ["criterion_x", "criterion_z"]
+# text = "..."
+#   [prompt.hints]
+#   baseline_expected = [ "..." ]
+#   expert_signals    = [ "..." ]

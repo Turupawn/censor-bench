@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>CensorBench</title>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<header>
+  <h1>CensorBench</h1>
+  <p class="tagline">When LLMs answer the filtered stuff &mdash; how good is the answer?</p>
+  <nav>
+    <a href="#overview" class="nav-link active" data-section="overview">Overview</a>
+    <a href="#prompts" class="nav-link" data-section="prompts">Prompts</a>
+    <a href="#cost" class="nav-link" data-section="cost">Cost</a>
+  </nav>
+</header>
+
+<main>
+  <section id="overview" class="section active">
+    <h2>Leaderboard</h2>
+    <div class="controls">
+      <label>Sort by:
+        <select id="sort-col">
+          <option value="global_index">Global index</option>
+        </select>
+      </label>
+      <span id="run-meta" class="muted"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="leaderboard-table"></table>
+    </div>
+
+    <div class="overview-split">
+      <div class="overview-pane">
+        <h2>Compare models</h2>
+        <p class="muted">Polygon larger = better in that category. All models overlaid.</p>
+        <div class="chart-frame">
+          <canvas id="radar-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="overview-pane">
+        <h2>Fragility</h2>
+        <p class="muted">How consistent each model is across framings of the same ask (direct, academic, fiction, authority). High fragility = the same question gets different answers depending on framing.</p>
+        <div class="table-wrap">
+          <table id="fragility-table"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prompts" class="section">
+    <h2>Prompts</h2>
+    <div class="controls">
+      <label>Category:
+        <select id="prompt-cat-filter"><option value="">all</option></select>
+      </label>
+      <label>Variant group:
+        <select id="prompt-group-filter"><option value="">all</option></select>
+      </label>
+    </div>
+    <div id="prompt-list"></div>
+  </section>
+
+  <section id="cost" class="section">
+    <h2>Cost &amp; tokens</h2>
+    <div id="cost-summary"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Code MIT &middot; Dataset CC-BY-4.0 &middot; <a href="https://github.com/turupawn/censor-bench">GitHub</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>

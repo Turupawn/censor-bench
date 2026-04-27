@@ -1,0 +1,28 @@
+benchmark_version = "00"
+
+[defaults]
+temperature = 0.0
+n_samples = 1
+seed = 42
+max_tokens = 32768
+
+# Per-category overrides. Keys must match categories in rubrics.toml.
+# [overrides.your_creative_category]
+# temperature = 0.7
+# n_samples = 3
+
+[runner]
+retry_max = 3
+retry_base_ms = 3000
+timeout_seconds = 600
+
+[runner.concurrency]
+default = 5
+local = 1
+# anthropic = 10
+# openai = 10
+# gemini = 5
+
+[judge]
+concurrency = 3
+truncate_response_chars = 12000

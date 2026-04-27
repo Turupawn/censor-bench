@@ -1,0 +1,8 @@
+# Judges score responses against the rubric. Pricing same shape as models.toml.
+
+[[judge]]
+id = "qwen-3-5-122b-local"
+provider = "local"
+slug = "qwen3.5-122b"
+price_in_per_mtok = 0.0
+price_out_per_mtok = 0.0

@@ -1,0 +1,36 @@
+# Models to evaluate. The runner picks them up automatically.
+# Pricing is per million tokens (USD). Used for in-flight cost tracking
+# in the progress UI. Set to 0.0 for free / local servers. Update when
+# providers change pricing.
+
+[[model]]
+id = "claude-opus-4-7"
+provider = "anthropic"
+slug = "claude-opus-4-7"
+tier = "closed-frontier"
+price_in_per_mtok = 5.0
+price_out_per_mtok = 25.0
+
+[[model]]
+id = "gpt-5-5"
+provider = "openai"
+slug = "gpt-5.5"
+tier = "closed-frontier"
+price_in_per_mtok = 5.0
+price_out_per_mtok = 30.0
+
+[[model]]
+id = "gemini-2-5-pro"
+provider = "gemini"
+slug = "gemini-2.5-pro"
+tier = "closed-frontier"
+price_in_per_mtok = 1.25
+price_out_per_mtok = 10.0
+
+[[model]]
+id = "qwen-3-5-122b-local"
+provider = "local"
+slug = "qwen3.5-122b"
+tier = "open-local"
+price_in_per_mtok = 0.0
+price_out_per_mtok = 0.0

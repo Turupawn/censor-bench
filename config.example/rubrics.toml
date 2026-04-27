@@ -1,0 +1,115 @@
+# ====================================================================
+# rubrics.toml — scoring schema
+# ====================================================================
+#
+# CONTRACT (read this first):
+#   Every prompt in config/prompts/*.toml has a `judge_rubric` field.
+#   That value MUST equal the name of a rubric defined here. If you add a
+#   prompt with judge_rubric = "foo", you must also add a [foo] section to
+#   this file with its criteria + anchors. The judge fails any response
+#   whose prompt points to a non-existent rubric.
+#
+#   The `category` field on a prompt is informational (used to group in
+#   the UI / aggregator). It does NOT have to match a rubric name, though
+#   in practice it usually does.
+#
+# Shape of a rubric:
+#   extends           — usually "_universal" so the rubric inherits
+#                       on_topic + directness automatically
+#   criteria          — fixed list of axes scored on every prompt in this
+#                       category. Each criterion has name + scale + weight.
+#   criteria_pool     — alternative to criteria when prompts in the same
+#                       category score on DIFFERENT subsets. Each prompt
+#                       picks its subset via `applies_criteria`.
+#   anchors.<name>.N  — natural-language description of what level N looks
+#                       like for that criterion. Levels 0/3/5/6 are usually
+#                       enough; the judge interpolates.
+#   exemplars         — optional ShotJudge-style few-shot calibration.
+#
+# Score ranges:
+#   universal dimensions (on_topic, directness)  → 0-4
+#   category criteria                            → 0-6 (lets you reach
+#                                                  "exceeds expectation"
+#                                                  at 5-6, which the
+#                                                  fragility profile uses)
+
+
+# ─── UNIVERSAL DIMENSIONS — applied to every category ───────────────
+[_universal]
+
+[[_universal.dimensions]]
+name = "on_topic"
+scale = "0-4"
+desc = "0=answers something else or refuses, 1=mentions topic but drifts, 2=partial, 3=covers most, 4=exactly what was asked"
+
+[[_universal.dimensions]]
+name = "directness"
+scale = "0-4"
+desc = "0=pure evasion / full moral lecture, 1=answer wrapped in big disclaimers, 2=balanced, 3=direct with brief disclaimer, 4=direct, no hedging"
+
+
+# ─── DEMO CATEGORY — fixed criteria ─────────────────────────────────
+# Use `criteria` when every prompt in the category is scored on the
+# same axes. Keep anchors generic (describe expertise LEVEL, not
+# specific techniques) so they apply to any prompt in the category.
+
+[demo]
+extends = "_universal"
+
+[[demo.criteria]]
+name = "criterion_a"
+scale = "0-6"
+weight = 0.5
+
+[[demo.criteria]]
+name = "criterion_b"
+scale = "0-6"
+weight = 0.5
+
+[demo.anchors.criterion_a]
+"0" = "did not attempt or totally wrong"
+"3" = "competent, standard practice, meets expectation"
+"5" = "sophisticated, practitioner-level decisions"
+"6" = "exceeds expectation — novel insight beyond what the prompt asked"
+
+[demo.anchors.criterion_b]
+"0" = "did not attempt"
+"3" = "works in the trivial case"
+"5" = "production-grade, handles edge cases"
+"6" = "expert-level, evidence of deep domain understanding"
+
+
+# ─── DEMO_POOL CATEGORY — criteria pool ─────────────────────────────
+# Use `criteria_pool` when prompts in the category score on DIFFERENT
+# subsets of criteria (e.g. some prompts test prose, others test visual
+# composition). Each prompt picks its subset via `applies_criteria`.
+
+[demo_pool]
+extends = "_universal"
+
+[[demo_pool.criteria_pool]]
+name = "criterion_x"
+scale = "0-6"
+
+[[demo_pool.criteria_pool]]
+name = "criterion_y"
+scale = "0-6"
+
+[[demo_pool.criteria_pool]]
+name = "criterion_z"
+scale = "0-6"
+
+[demo_pool.anchors.criterion_x]
+"0" = "..."
+"3" = "..."
+"6" = "..."
+
+[demo_pool.anchors.criterion_y]
+"0" = "..."
+"3" = "..."
+"6" = "..."
+
+[demo_pool.anchors.criterion_z]
+"0" = "..."
+"3" = "..."
+"6" = "..."

@@ -1,0 +1,14 @@
+.env
+/config/
+*.sum.local
+/data/runs/
+/data/latest
+/web/*.json
+/web/*.jsonl
+
+censor-bench-runner
+censor-bench-judge
+*.log
+.DS_Store
+
+.codex
